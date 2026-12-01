@@ -2,6 +2,13 @@
 # Resource Centre System
 # ============================================================
 
+MENU_MIN = 0
+MENU_MAX = 5
+TYPE_CAMERA = 1
+TYPE_LAPTOP = 2
+AVAILABLE = "Yes"
+LOANED = "No"
+
 c = [
     ["C001", "Nikon COOLPIX L32", "Yes", ""],
     ["C002", "Canon PowerShot A4000 IS", "Yes", ""],
@@ -22,8 +29,8 @@ def count_available(items):
 
 def menu():
     x = -1
-    # valid choices are 0 to 4 (0 = Quit)
-    while not 0 <= x <= 5:
+    # valid choices are 0 to 5 (0 = Quit)
+    while not MENU_MIN <= x <= MENU_MAX:
         print("\n==============================================")
         print("RESOURCE CENTRE SYSTEM:")
         print("1. Add item")
@@ -33,7 +40,7 @@ def menu():
         print("5. Show how many items are available")
         print("0. Quit")
         x = int(input("Enter your choice >"))
-        if not 0 <= x <= 5:
+        if not MENU_MIN <= x <= MENU_MAX:
             print("Invalid choice, please enter again.\n")
     return x
 
